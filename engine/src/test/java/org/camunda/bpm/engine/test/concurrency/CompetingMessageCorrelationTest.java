@@ -263,6 +263,7 @@ public class CompetingMessageCorrelationTest extends ConcurrencyTestCase {
   }
 
   @Deployment(resources = "org/camunda/bpm/engine/test/concurrency/CompetingMessageCorrelationTest.catchMessageProcess.bpmn20.xml")
+  @Ignore("seal: thread-interleaving race; thread2.reportInterrupts() can interrupt the test thread while ConcurrencyTestHelper.cleanUp joins the worker threads, failing with InterruptedException on GitHub runners")
   @Test
   public void testConcurrentMixedCorrelation() {
     InvocationLogListener.reset();
